@@ -70,6 +70,58 @@ MAX_ROW = 100000
 ALL_LSST_FIELDS, ALL_FINK_FIELDS = fields_for_data_transfer()
 
 
+@app.callback(
+    Output("radius-xmatch", "style"),
+    Output("radius-column", "style"),
+    Output("radius-xmatch", "value"),
+    Output("radius-column", "value"),
+    Input("radius-switch", "checked"),
+    State("store-radius-number", "data"),
+    State("store-radius-column", "data"),
+)
+def render_field(checked, number_store, select_store):
+    num_val = number_store.get("value") if isinstance(number_store, dict) else None
+    sel_val = select_store.get("value") if isinstance(select_store, dict) else None
+
+    if not checked:
+        return (
+            {"display": "block"},
+            {"display": "none"},
+            num_val,
+            sel_val,
+        )
+    else:
+        return (
+            {"display": "none"},
+            {"display": "block"},
+            num_val,
+            sel_val,
+        )
+
+
+@app.callback(
+    Output("store-radius-number", "data"),
+    Output("store-radius-column", "data"),
+    Input("radius-xmatch", "value"),
+    Input("radius-column", "value"),
+    State("store-radius-number", "data"),
+    State("store-radius-column", "data"),
+    prevent_initial_call=True,
+)
+def update_stores(number_val, select_val, num_store, sel_store):
+    if num_store is None:
+        num_store = {"value": None}
+    if sel_store is None:
+        sel_store = {"value": None}
+
+    if number_val is not None:
+        num_store["value"] = number_val
+    if select_val is not None:
+        sel_store["value"] = select_val
+
+    return num_store, sel_store
+
+
 def config_tab():
     """Tab for the configuration"""
     tab = html.Div(
@@ -386,17 +438,80 @@ def create_user_filterblocks_description(kind="filters"):
 
 def upload_catalog():
     """ """
-    radius = dmc.NumberInput(
+    radius_number = dmc.NumberInput(
         placeholder="type value...",
-        label="Crossmatch radius in arcsecond",
+        label="Crossmatch Radius (in arcsecond)",
         variant="default",
-        # size="sm",
-        # radius="sm",
         hideControls=True,
+        id="radius-xmatch",
         w=250,
         mb=10,
-        id="radius_xmatch",
         disabled=True,
+        #style={"display": "none"},
+    )
+    radius_select = dmc.Select(
+        label="Column for Radius (in arcsecond)",
+        placeholder="Select one",
+        id="radius-column",
+        w=250,
+        mb=10,
+        disabled=True,
+        style={"display": "none"},
+    )
+
+    #radius_switch = dmc.Group(
+    #    [],
+    #    justify="center",
+    #    align="flex-end",
+    #)
+
+    radius_stack = dmc.Stack(
+        [
+            dcc.Store(id="store-radius-number", data={"value": None}),
+            dcc.Store(id="store-radius-column", data={"value": None}),
+            dmc.HoverCard(
+                withArrow=True,
+                position="top",
+                width=250,
+                shadow="md",
+                children=[
+                    dmc.HoverCardTarget(
+                        dmc.Switch(
+                            id="radius-switch",
+                            label=dmc.Text("Unique or variable:", size="sm", c="gray"),
+                            labelPosition="left",
+                            size="lg",
+                            mb=10,
+                            checked=False,
+                            withThumbIndicator=False,
+                            w=250,
+                            styles={
+                                "body": {
+                                    "width": "100%",
+                                    "display": "flex",
+                                    "justifyContent": "space-between",
+                                    "alignItems": "center",
+                                }
+                            }
+                        )
+                    ),
+                    dmc.HoverCardDropdown(
+                        dmc.Text(
+                            """
+Choose Unique if you want the same radius for all of the coordinates in your cone search.
+Choose Variable if your dataset has a column for specific radiuses per sources.
+                            """,
+                            size="sm",
+                            ta="center",
+                        )
+                    ),
+                ],
+            ),
+            radius_number,
+            radius_select,
+        ],
+        gap=0,
+        align="stretch",
     )
 
     ra = dmc.Select(
@@ -445,8 +560,8 @@ def upload_catalog():
                 },
             ),
             html.Div(id="output-data-upload"),
-            dmc.Space(h=10),
-            dmc.Group([ra, dec, identifier, radius], justify="center"),
+            dmc.Space(h=15),
+            dmc.Group([ra, dec, identifier, radius_stack], justify="center", align="flex-end"),
             dmc.Space(h=10),
             # dmc.Center(modal_skymap()),
         ]
@@ -591,10 +706,12 @@ def parse_contents(catalog, filename, date):
         Output("ra-column", "disabled"),
         Output("dec-column", "disabled"),
         Output("id-column", "disabled"),
-        Output("radius_xmatch", "disabled"),
+        Output("radius-xmatch", "disabled"),
+        Output("radius-column", "disabled"),
         Output("ra-column", "data"),
         Output("dec-column", "data"),
         Output("id-column", "data"),
+        Output("radius-column", "data"),
     ],
     Input("object-catalog", "data"),
     prevent_initial_call=True,
@@ -611,8 +728,9 @@ def select_columns(catalog):
     ra_data = [{"value": c, "label": c} for c in pdf.columns]
     dec_data = [{"value": c, "label": c} for c in pdf.columns]
     identifier = [{"value": c, "label": c} for c in pdf.columns]
+    radius_data = [{"value": c, "label": c} for c in pdf.columns]
 
-    return False, False, False, False, ra_data, dec_data, identifier
+    return False, False, False, False, False, ra_data, dec_data, identifier, radius_data
 
 
 def enforce_decimal(pdf, ra_label, dec_label):
@@ -1386,7 +1504,7 @@ finkctl transfer \\
         State("upload-data", "filename"),
         State("ra-column", "value"),
         State("dec-column", "value"),
-        State("radius_xmatch", "value"),
+        State("radius-xmatch", "value"),
         State("id-column", "value"),
     ],
     prevent_initial_call=True,
