@@ -468,8 +468,21 @@ def perform_xmatch(spark, df, catalog_filename, ra_col, dec_col, id_col, radius_
             dec=np.array(dec2, dtype=float) * u.degree,
         )
 
+        if (
+            isinstance(radius_arcsec, dict)
+            and radius_arcsec["value"] in pdf_cat.columns
+        ):
+            radius_col = pdf_cat[radius_arcsec["value"]]
+        elif isinstance(radius_arcsec, float) or isinstance(radius_arcsec, int):
+            radius_col = pd.Series([radius_arcsec])
+        else:
+            log.warning(
+                "Unrecognized radius input, please either type a number or select a column."
+            )
+            pass
+
         pdf_merge, mask, idx2 = cross_match_astropy(
-            pdf, catalog_ztf, catalog_other, radius_arcsec=pd.Series([radius_arcsec])
+            pdf, catalog_ztf, catalog_other, radius_arcsec=radius_col
         )
 
         pdf_merge["Type"] = "Unknown"
