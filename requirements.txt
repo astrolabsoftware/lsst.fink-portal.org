@@ -119,7 +119,7 @@ psutil==6.1.1
 ptyprocess==0.7.0
 pure_eval==0.2.3
 py4j==0.10.9.7
-pyarrow==18.1.0
+pyarrow==21
 pycares==4.5.0
 pycparser==2.22
 pyerfa==2.0.1.5
@@ -149,7 +149,7 @@ setuptools==76.0.0
 six==1.17.0
 snowballstemmer==2.2.0
 soupsieve==2.6
-space-rocks==1.10.3
+space-rocks==1.10.6
 Sphinx==8.1.3
 sphinx-astropy==1.9.1
 sphinx-automodapi==0.18.0
