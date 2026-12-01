@@ -1377,6 +1377,7 @@ def draw_alert_astrometry(object_data, kind, color_scale) -> dict:
     Output("aladin-lite-runner", "run"),
     Input("object-data", "data"),
     prevent_initial_call=True,
+    background=True,
 )
 def integrate_aladin_lite(object_data):
     """Integrate aladin light in the 2nd Tab of the dashboard.
@@ -1417,18 +1418,18 @@ def integrate_aladin_lite(object_data):
                 showShareControl: false,
                 showCooGrid: false,
                 showProjectionControl: false,
-                showFrame: true,
-                showFullscreenControl: true,
+                showFrame: false,
+                showFullscreenControl: false,
                 showCooGridControl: false,
                 showGotoControl: false
     }});
-    var cat_simbad = 'https://axel.u-strasbg.fr/HiPSCatService/Simbad';
-    var hips_simbad = A.catalogHiPS(cat_simbad, {{onClick: 'showTable', name: 'Simbad', sourceSize: 15}});
-    aladin.addCatalog(hips_simbad);
+    //var cat_simbad = 'https://axel.u-strasbg.fr/HiPSCatService/Simbad';
+    //var hips_simbad = A.catalogHiPS(cat_simbad, {{onClick: 'showTable', name: 'Simbad', sourceSize: 15}});
+    //aladin.addCatalog(hips_simbad);
 
-    var cat_gaia = 'https://axel.u-strasbg.fr/HiPSCatService/Gaia';
-    var hips_gaia = A.catalogHiPS(cat_gaia, {{onClick: 'showTable', name: 'Gaia EDR3', sourceSize: 15}});
-    aladin.addCatalog(hips_gaia);
+    //var cat_gaia = 'https://axel.u-strasbg.fr/HiPSCatService/Gaia';
+    //var hips_gaia = A.catalogHiPS(cat_gaia, {{onClick: 'showTable', name: 'Gaia EDR3', sourceSize: 15}});
+    //aladin.addCatalog(hips_gaia);
     """
 
     # # Unique positions of nearest reference object

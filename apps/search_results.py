@@ -175,6 +175,7 @@ def display_cards_results(pdf, page_size=10):
         Input("result_table", "columns"),
         Input("modal_skymap", "is_open"),
     ],
+    background=True,
 )
 def display_skymap(data, columns, is_open):
     """Display explorer result on a sky map (Aladin lite). Limited to 1000 sources total.
@@ -262,7 +263,7 @@ def display_skymap(data, columns, is_open):
         allowFullZoomout: true,
         showContextMenu: true,
         showCooGridControl: true,
-        fov: 360
+        fov: 360,
         }}
     );
     """
@@ -330,7 +331,11 @@ def modal_skymap():
                         [
                             visdcc.Run_js(
                                 id="aladin-lite-div-skymap",
-                                style={"border": "0"},
+                                style={
+                                    "border": "0",
+                                    "width": "100%",
+                                    "height": "100%",
+                                },
                             ),
                         ],
                         style={
@@ -341,14 +346,12 @@ def modal_skymap():
                     className="p-1",
                     style={"height": "30pc"},
                 ),
-                # ),
                 dbc.ModalFooter(
                     dmc.Button(
                         "Close",
                         id="close_modal_skymap",
                         className="ml-auto",
                         color="gray",
-                        # fullWidth=True,
                         variant="default",
                         radius="xl",
                     ),
