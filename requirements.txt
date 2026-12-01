@@ -52,10 +52,10 @@ docopt==0.6.2
 docutils==0.21.2
 executing==2.1.0
 faust-cchardet==2.1.19
-fink-client==11.0
-fink-filters==7.35
+fink-client==12.3.0
+fink-filters==7.49
 fink-spins==0.3.8
-fink-utils==0.77.0
+fink-utils==0.79.0
 finufft==2.3.1
 Flask==3.0.3
 Flask-Compress==1.17
@@ -183,4 +183,4 @@ xyzservices==2024.9.0
 yarl==1.18.3
 zipp==3.21.0
 zstandard==0.23.0
-git+https://github.com/astrolabsoftware/fink-science@8.52.0
+git+https://github.com/astrolabsoftware/fink-science@9.7.0

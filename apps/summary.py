@@ -109,7 +109,7 @@ def layout(name, is_sso):
                     ),
                 ],
                 className="card_id_left",
-                style={"height": "380px"},
+                style={"height": "360px", "width": "250px"},
             )
         else:
             card_aladin = html.Div()
