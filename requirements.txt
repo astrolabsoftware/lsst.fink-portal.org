@@ -149,7 +149,7 @@ setuptools==76.0.0
 six==1.17.0
 snowballstemmer==2.2.0
 soupsieve==2.6
-space-rocks==1.9.15
+space-rocks==1.10.3
 Sphinx==8.1.3
 sphinx-astropy==1.9.1
 sphinx-automodapi==0.18.0
