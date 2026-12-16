@@ -368,7 +368,7 @@ def create_button_for_external_conesearch(
             template_button_for_external_conesearch(
                 style={"background-image": "url(/assets/buttons/simbad.png)"},
                 title="SIMBAD",
-                href=f"http://simbad.u-strasbg.fr/simbad/sim-coo?Coord={ra0}%20{dec0}&Radius={radius}",
+                href=f"https://simbad.idia.ac.za/simbad/sim-coo?Coord={ra0}%20{dec0}&Radius={radius}",
             ),
             width=width,
         )
@@ -393,7 +393,7 @@ def create_button_for_external_conesearch(
                     "background-color": "black",
                 },
                 title="NED",
-                href=f"http://ned.ipac.caltech.edu/cgi-bin/objsearch?search_type=Near+Position+Search&in_csys=Equatorial&in_equinox=J2000.0&ra={ra0}&dec={dec0}&radius={radius}&obj_sort=Distance+to+search+center&img_stamp=Yes",
+                href=f"https://ned.ipac.caltech.edu/conesearch?search_type=Near%20Position%20Search&in_csys=Equatorial&in_equinox=J2000&ra={ra0}d&dec={dec0}d&radius={radius}&Z_CONSTRAINT=Unconstrained",
             ),
             width=width,
         )
