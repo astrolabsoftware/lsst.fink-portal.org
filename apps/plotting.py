@@ -729,6 +729,9 @@ def draw_lightcurve_preview(
     -------
     figure: dict
     """
+    if layout is None:
+        layout = {}
+
     # shortcuts -- in microJansky
     if measurement == "science":
         flux_name = "r:scienceFlux"
@@ -1125,9 +1128,11 @@ def make_sparkline(data):
         Output("indicator_lc", "children"),
         Output("flags_lc", "children"),
         Output("popover_indicator_lc", "children"),
+        Output("lightcurve_object_page", "config"),
     ],
     [
         Input("select-lc-layout", "value"),
+        Input("select-lc-control", "value"),
         Input("object-data", "data"),
         Input("object-ztf", "data"),
         Input("color_scale", "value"),
@@ -1137,7 +1142,13 @@ def make_sparkline(data):
     prevent_initial_call=False,
 )
 def draw_lightcurve(
-    switch_layout: str, object_data, object_ztf, color_scale, units, measurement
+    switch_layout: str,
+    plot_control,
+    object_data,
+    object_ztf,
+    color_scale,
+    units,
+    measurement,
 ) -> dict:
     """Draw diaObject lightcurve with errorbars
 
@@ -1174,6 +1185,24 @@ def draw_lightcurve(
             "zeroline": False,
         },
     )
+
+    # in-place replacement
+    if plot_control == "full":
+        CONFIG_PLOT["modeBarButtonsToRemove"] = []
+    else:
+        CONFIG_PLOT["modeBarButtonsToRemove"] = [
+            "zoom2d",
+            "zoomIn2d",
+            "zoomOut2d",
+            "toggleSpikelines",
+            "pan2d",
+            "select2d",
+            "lasso2d",
+            "autoScale2d",
+            "hoverClosestCartesian",
+            "hoverCompareCartesian",
+        ]
+
     pdf = pd.read_json(io.StringIO(object_data))
     if "r:packed_primary_provisional_designation" in pdf.columns:
         is_sso = True
@@ -1196,7 +1225,7 @@ def draw_lightcurve(
         switch_layout=switch_layout,
     )
 
-    return fig, indicator, flags, html.Div(popover_text)
+    return fig, indicator, flags, html.Div(popover_text), CONFIG_PLOT
 
 
 @app.callback(

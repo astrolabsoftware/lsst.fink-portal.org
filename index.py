@@ -367,6 +367,34 @@ app.layout = dmc.MantineProvider(
                                             justify="space-around",
                                             grow=True,
                                         ),
+                                        dmc.Space(h=5),
+                                        dmc.Group(
+                                            [
+                                                dmc.Text("Plot control"),
+                                                dmc.Select(
+                                                    id="select-lc-control",
+                                                    value="minimal",
+                                                    data=[
+                                                        {
+                                                            "value": "minimal",
+                                                            "label": "minimal",
+                                                        },
+                                                        {
+                                                            "value": "full",
+                                                            "label": "full",
+                                                        },
+                                                    ],
+                                                    w=200,
+                                                    mb=5,
+                                                    persistence=True,
+                                                    searchable=True,
+                                                    clearable=True,
+                                                    radius="xl",
+                                                ),
+                                            ],
+                                            justify="space-around",
+                                            grow=True,
+                                        ),
                                         dmc.Space(h=40),
                                         dmc.Title(
                                             "Color scheme",

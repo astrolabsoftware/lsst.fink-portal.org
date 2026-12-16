@@ -1001,9 +1001,10 @@ clientside_callback(
         Input("color_scale", "value"),
         Input("select-units", "value"),
         Input("select-measurement", "value"),
+        Input("select-lc-control", "value"),
     ],
 )
-def on_load_lightcurve(lc_id, color_scale, units, measurement):
+def on_load_lightcurve(lc_id, color_scale, units, measurement, plot_control):
     """Draw lightcurve on cards"""
     layout = dict(
         margin=dict(l=50, r=0, b=0, t=0),
@@ -1042,6 +1043,23 @@ def on_load_lightcurve(lc_id, color_scale, units, measurement):
             switch_layout="plain",
         )
         CONFIG_PLOT["toImageButtonOptions"]["filename"] = str(lc_id["main_id"])
+
+        # in-place replacement
+        if plot_control == "full":
+            CONFIG_PLOT["modeBarButtonsToRemove"] = []
+        else:
+            CONFIG_PLOT["modeBarButtonsToRemove"] = [
+                "zoom2d",
+                "zoomIn2d",
+                "zoomOut2d",
+                "toggleSpikelines",
+                "pan2d",
+                "select2d",
+                "lasso2d",
+                "autoScale2d",
+                "hoverClosestCartesian",
+                "hoverCompareCartesian",
+            ]
         return (
             dcc.Graph(
                 figure=fig,
