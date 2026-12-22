@@ -1257,7 +1257,7 @@ def draw_alert_astrometry(object_data, kind, color_scale) -> dict:
     hovertemplate = r"""
     <b>%{yaxis.title.text}</b>: %{y:.2f}<br>
     <b>%{xaxis.title.text}</b>: %{x:.2f}<br>
-    <b>Observation date</b>: %{customdata}
+    <b>Observation date (UTC)</b>: %{customdata}
     <extra></extra>
     """
 
@@ -1271,8 +1271,10 @@ def draw_alert_astrometry(object_data, kind, color_scale) -> dict:
             "mode": "markers",
             "name": f"{fname} band",
             "customdata": Time(
-                pdf["r:midpointMjdTai"][pdf["r:midpointMjdTai"] == 1], format="mjd"
-            ).iso,
+                pdf["r:midpointMjdTai"][pdf["r:band"] == fname],
+                scale="tai",
+                format="mjd",
+            ).utc.iso,
             "hovertemplate": hovertemplate,
             "marker": {
                 "size": 6,
