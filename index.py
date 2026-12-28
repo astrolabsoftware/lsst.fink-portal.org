@@ -14,6 +14,8 @@
 # limitations under the License.
 import os
 
+from flask import send_from_directory
+
 import dash_bootstrap_components as dbc
 import dash_mantine_components as dmc
 import numpy as np
@@ -580,6 +582,12 @@ def display_page(pathname):
 
 server.config["JSONIFY_PRETTYPRINT_REGULAR"] = True
 server.config["JSON_SORT_KEYS"] = False
+
+
+@app.server.route("/robots.txt")
+def send_robots():
+    return send_from_directory("assets", "robots.txt")
+
 
 if __name__ == "__main__":
     config_args = extract_configuration("config.yml")
